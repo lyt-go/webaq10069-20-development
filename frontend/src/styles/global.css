@@ -266,3 +266,129 @@ h2 {
 .health-bad { color: #ef4444; }
 /* 批量操作按钮 */
 .page-actions .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+/* 离线工作位交接 */
+.handover-panel {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 0 0 16px;
+}
+.handover-panel summary {
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  color: #24453a;
+}
+.handover-hint {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 8px 0;
+  line-height: 1.6;
+}
+.handover-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--border);
+}
+.handover-net {
+  font-size: 12px;
+  color: #8a5a12;
+  background: #f7eeda;
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+.handover-message {
+  margin: 10px 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.handover-message.ok {
+  background: #e7f2e7;
+  color: #22572e;
+}
+.handover-message.bad {
+  background: #fcebe9;
+  color: #8f1f18;
+}
+.handover-panel h4 {
+  margin: 16px 0 8px;
+  font-size: 13px;
+  color: #2c4a3f;
+}
+.handover-form,
+.handover-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+}
+.handover-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.handover-field input {
+  font: inherit;
+  font-size: 13px;
+  border: 1px solid #9eafa4;
+  border-radius: 6px;
+  padding: 7px 9px;
+  min-width: 140px;
+}
+.handover-turn {
+  margin-top: 12px;
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+.handover-turn-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 13px;
+  margin: 8px 0;
+}
+.handover-holder,
+.handover-arrival {
+  font-size: 13px;
+  margin: 4px 0;
+}
+.handover-candidates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.handover-table td,
+.handover-table th {
+  min-width: 4em;
+}
+.handover-scopes,
+.handover-events,
+.handover-turns,
+.handover-visits {
+  font-size: 12px;
+  margin-top: 12px;
+  color: #333;
+}
+.handover-scopes ul,
+.handover-events ul,
+.handover-turns ul,
+.handover-visits ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  line-height: 1.7;
+}
+.handover-scopes ul {
+  list-style: none;
+  padding-left: 0;
+}

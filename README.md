@@ -16,6 +16,9 @@
 │   ├── src/domain/           每个模块独立数据计算与状态逻辑
 │   ├── src/api/local-service.ts   本地数据服务：列表、筛选、动作流转、导出
 │   ├── src/data/             模块元数据 / 示例数据 / localStorage 持久化
+│   ├── src/domain/handover.ts     离线工作位交接：交班号、签发权、两处访问范围
+│   ├── src/offline/register.ts    注册离线外壳（Service Worker）
+│   ├── public/sw.js          已访问页面的本机缓存，断网后同浏览器可冷开
 │   └── vite.config.ts        dev server 配置（open: false，无 /api 代理）
 ├── .gitignore
 └── docker-compose.yml
@@ -70,3 +73,17 @@ npm run build
 - 状态流转由 `local-service.ts` 统一落盘，模块级字段校验和动作规则在
   `frontend/src/domain/<模块>.ts`，共享页面不写业务判断。
 - 想回到初始数据：清掉浏览器里 `chunk-station:entries` 这一项，或调用 `resetModule(模块)`。
+
+## 离线与交接
+
+- 图册 `/desk.html` 和工作台访问过的资源会留在本机缓存里。断网后**同一浏览器**（同一份配置、
+  同一浏览会话）里的空白标签页仍能冷开图册并看到三段；换无痕窗口或另一份浏览器配置时没有
+  缓存，仍然显示无法访问。
+- 入口清单页面带「离线工作位交接」面板：一个交班号关联原工作位与接班工作位，一次巡查只允许
+  一个工作位继续签发新的访问结果。
+- 正常网络下原工作位可签发、可续期。接手确认一旦受理，签发权移交接班工作位；如果对方还没
+  真正冷开图册，本次受理只进入等待状态，回执会写明没有把第二台判成已可访问，原工作位仍可读
+  历史但不能再用旧资格续期或签发新结果。
+- 接班工作位恢复网络后真正打开图册（访问记录按标签页工作位落盘），再按同一交班号继续确认，
+  才获得签发权；两个工作位实际签发的范围分别留在办件里。
+- 交接办件存于 `chunk-station:handover-v1`，图册访问记录存于 `chunk-station:atlas-visits`。

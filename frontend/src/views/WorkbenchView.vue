@@ -33,6 +33,8 @@
       </ul>
     </details>
 
+    <HandoverPanel v-if="meta.key === 'entry'" />
+
     <div class="stat-row">
       <article v-for="item in stats" :key="item.label" class="stat-card">
         <span class="stat-label">{{ item.label }}</span>
@@ -128,6 +130,7 @@ import {
 import { domainFor } from '@/domain'
 import { listRows } from '@/data/local-store'
 import type { EntryRow } from '@/data/types'
+import HandoverPanel from '@/views/HandoverPanel.vue'
 
 const props = defineProps<{ moduleKey: string }>()
 const meta = moduleMeta(props.moduleKey)
